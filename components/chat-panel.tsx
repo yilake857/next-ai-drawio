@@ -206,7 +206,7 @@ Please retry with an adjusted search pattern or use display_diagram if retries a
         return (
             <Card className="h-full flex flex-col rounded-none py-0 gap-0 items-center justify-start pt-4">
                 <ButtonWithTooltip
-                    tooltipContent="Show chat panel (Ctrl+B)"
+                    tooltipContent="显示聊天面板 (Ctrl+B)"
                     variant="ghost"
                     size="icon"
                     onClick={onToggleVisibility}
@@ -217,7 +217,7 @@ Please retry with an adjusted search pattern or use display_diagram if retries a
                     className="text-sm text-gray-500 mt-8"
                     style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
                 >
-                    Chat
+                    聊天
                 </div>
             </Card>
         );
@@ -228,28 +228,19 @@ Please retry with an adjusted search pattern or use display_diagram if retries a
         <Card className="h-full flex flex-col rounded-none py-0 gap-0">
             <CardHeader className="p-4 flex flex-row justify-between items-center">
                 <div className="flex items-center gap-3">
-                    <CardTitle>Next-AI-Drawio</CardTitle>
-                    <Link href="/about" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
-                        About
-                    </Link>
+                    <CardTitle>AI-Drawio</CardTitle>
+
                 </div>
                 <div className="flex items-center gap-2">
                     <ButtonWithTooltip
-                        tooltipContent="Hide chat panel (Ctrl+B)"
+                        tooltipContent="隐藏聊天面板 (Ctrl+B)"
                         variant="ghost"
                         size="icon"
                         onClick={onToggleVisibility}
                     >
                         <PanelRightClose className="h-5 w-5" />
                     </ButtonWithTooltip>
-                    <a
-                        href="https://github.com/DayuanJiang/next-ai-draw-io"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-600 hover:text-gray-900 transition-colors"
-                    >
-                        <FaGithub className="w-6 h-6" />
-                    </a>
+
                 </div>
             </CardHeader>
             <CardContent className="flex-grow overflow-hidden px-2">

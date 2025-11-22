@@ -35,9 +35,9 @@ export function ChatInput({
     onChange,
     onClearChat,
     files = [],
-    onFileChange = () => {},
+    onFileChange = () => { },
     showHistory = false,
-    onToggleHistory = () => {},
+    onToggleHistory = () => { },
 }: ChatInputProps) {
     const { diagramHistory } = useDiagram();
     const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -77,36 +77,8 @@ export function ChatInput({
 
     // Handle clipboard paste
     const handlePaste = async (e: React.ClipboardEvent) => {
-        if (isDisabled) return;
-
-        const items = e.clipboardData.items;
-        const imageItems = Array.from(items).filter((item) =>
-            item.type.startsWith("image/")
-        );
-
-        if (imageItems.length > 0) {
-            const imageFiles = await Promise.all(
-                imageItems.map(async (item) => {
-                    const file = item.getAsFile();
-                    if (!file) return null;
-                    // Create a new file with a unique name
-                    return new File(
-                        [file],
-                        `pasted-image-${Date.now()}.${file.type.split("/")[1]}`,
-                        {
-                            type: file.type,
-                        }
-                    );
-                })
-            );
-
-            const validFiles = imageFiles.filter(
-                (file): file is File => file !== null
-            );
-            if (validFiles.length > 0) {
-                onFileChange([...files, ...validFiles]);
-            }
-        }
+        // Image paste disabled
+        return;
     };
 
     // Handle file changes
@@ -145,19 +117,7 @@ export function ChatInput({
         e.preventDefault();
         e.stopPropagation();
         setIsDragging(false);
-
-        if (isDisabled) return;
-
-        const droppedFiles = e.dataTransfer.files;
-
-        // Only process image files
-        const imageFiles = Array.from(droppedFiles).filter((file) =>
-            file.type.startsWith("image/")
-        );
-
-        if (imageFiles.length > 0) {
-            onFileChange([...files, ...imageFiles]);
-        }
+        // Image drop disabled
     };
 
     // Handle clearing conversation and diagram
@@ -169,11 +129,10 @@ export function ChatInput({
     return (
         <form
             onSubmit={onSubmit}
-            className={`w-full space-y-2 ${
-                isDragging
-                    ? "border-2 border-dashed border-primary p-4 rounded-lg bg-muted/20"
-                    : ""
-            }`}
+            className={`w-full space-y-2 ${isDragging
+                ? "border-2 border-dashed border-primary p-4 rounded-lg bg-muted/20"
+                : ""
+                }`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
@@ -186,9 +145,8 @@ export function ChatInput({
                 onChange={onChange}
                 onKeyDown={handleKeyDown}
                 onPaste={handlePaste}
-                placeholder="Describe what changes you want to make to the diagram
-                or upload(paste) an image to replicate a diagram.
-                 (Press Cmd/Ctrl + Enter to send)"
+                placeholder="描述你想对图表进行的修改。
+                 (按 Cmd/Ctrl + Enter 发送)"
                 disabled={isDisabled}
                 aria-label="Chat input"
                 className="min-h-[80px] resize-none transition-all duration-200 px-1 py-0"
@@ -201,7 +159,7 @@ export function ChatInput({
                         variant="ghost"
                         size="icon"
                         onClick={() => setShowClearDialog(true)}
-                        tooltipContent="Clear current conversation and diagram"
+                        tooltipContent="清空当前对话和图表"
                     >
                         <RotateCcw className="mr-2 h-4 w-4" />
                     </ButtonWithTooltip>
@@ -229,32 +187,13 @@ export function ChatInput({
                             isDisabled ||
                             diagramHistory.length === 0
                         }
-                        title="Diagram History"
-                        tooltipContent="View diagram history"
+                        title="图表历史"
+                        tooltipContent="查看图表历史"
                     >
                         <History className="h-4 w-4" />
                     </ButtonWithTooltip>
 
-                    <Button
-                        type="button"
-                        variant="outline"
-                        size="icon"
-                        onClick={triggerFileInput}
-                        disabled={isDisabled}
-                        title="Upload image"
-                    >
-                        <ImageIcon className="h-4 w-4" />
-                    </Button>
 
-                    <input
-                        type="file"
-                        ref={fileInputRef}
-                        className="hidden"
-                        onChange={handleFileChange}
-                        accept="image/*"
-                        multiple
-                        disabled={isDisabled}
-                    />
                 </div>
 
                 <Button
@@ -263,8 +202,8 @@ export function ChatInput({
                     className="transition-opacity"
                     aria-label={
                         isDisabled
-                            ? "Sending message..."
-                            : "Send message"
+                            ? "发送中..."
+                            : "发送消息"
                     }
                 >
                     {isDisabled ? (
@@ -272,7 +211,7 @@ export function ChatInput({
                     ) : (
                         <Send className="mr-2 h-4 w-4" />
                     )}
-                    Send
+                    发送
                 </Button>
             </div>
         </form>
